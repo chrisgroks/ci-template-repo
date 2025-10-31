@@ -1,0 +1,25 @@
+{
+  "name": "ci-template-repo",
+  "version": "1.0.0",
+  "description": "Enterprise CI/CD template with SonarCloud, Snyk, Semgrep, and Dependabot",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests specified yet\" && exit 0",
+    "start": "node index.js"
+  },
+  "keywords": [
+    "ci",
+    "cd",
+    "security",
+    "quality",
+    "template"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

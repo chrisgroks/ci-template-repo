@@ -1,0 +1,59 @@
+name: Semgrep Security Scan
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+  security-events: write  # For SARIF upload
+
+jobs:
+  semgrep:
+    name: Semgrep Scan
+    runs-on: ubuntu-latest
+    
+    # Skip job if it's a Dependabot PR (optional - remove if you want to scan Dependabot PRs)
+    if: github.actor != 'dependabot[bot]'
+    
+    container:
+      image: semgrep/semgrep
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for better analysis
+      
+      - name: Run Semgrep
+        run: semgrep scan --config=auto --sarif --output=semgrep.sarif
+        env:
+          # Optional: Connect to Semgrep Cloud for dashboard and custom rules
+          # SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+          
+          # Use standard rulesets for security scanning
+          SEMGREP_RULES: p/security-audit p/owasp-top-ten
+      
+      # Alternative: Use Semgrep Action (uncomment if preferred)
+      # - name: Run Semgrep with Action
+      #   uses: semgrep/semgrep-action@v1
+      #   with:
+      #     config: >-
+      #       p/security-audit
+      #       p/owasp-top-ten
+      #     generateSarif: true
+      #   env:
+      #     # Optional: SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Upload Semgrep results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: semgrep.sarif
+
+      # Note: Semgrep automatically detects languages and applies relevant rules.
+      # You can add custom rules by creating a .semgrep/ directory with YAML rule files.
+      # See https://semgrep.dev/docs/writing-rules/overview/ for more information.

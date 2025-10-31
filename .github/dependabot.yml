@@ -1,0 +1,130 @@
+version: 2
+
+# Dependabot configuration for automated dependency updates
+# Documentation: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+updates:
+  # GitHub Actions - Keep workflow actions up to date (recommended for all repos)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    # Optional: Auto-merge minor and patch updates
+    # open-pull-requests-limit: 10
+  
+  # Example: npm (JavaScript/Node.js)
+  # Uncomment and modify for your project
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "npm"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "javascript"
+    # Group minor and patch updates together
+    groups:
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+    # Ignore specific dependencies if needed
+    # ignore:
+    #   - dependency-name: "lodash"
+    #     versions: ["4.x"]
+    open-pull-requests-limit: 5
+  
+  # Example: pip (Python)
+  # Uncomment for Python projects
+  # - package-ecosystem: "pip"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   commit-message:
+  #     prefix: "pip"
+  #   labels:
+  #     - "dependencies"
+  #     - "python"
+  #   open-pull-requests-limit: 5
+  
+  # Example: Maven (Java)
+  # Uncomment for Java/Maven projects
+  # - package-ecosystem: "maven"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   commit-message:
+  #     prefix: "maven"
+  #   labels:
+  #     - "dependencies"
+  #     - "java"
+  #   open-pull-requests-limit: 5
+  
+  # Example: Go modules
+  # Uncomment for Go projects
+  # - package-ecosystem: "gomod"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   commit-message:
+  #     prefix: "go"
+  #   labels:
+  #     - "dependencies"
+  #     - "go"
+  #   open-pull-requests-limit: 5
+  
+  # Example: Docker
+  # Uncomment if you have a Dockerfile
+  # - package-ecosystem: "docker"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   commit-message:
+  #     prefix: "docker"
+  #   labels:
+  #     - "dependencies"
+  #     - "docker"
+  #   open-pull-requests-limit: 3
+  
+  # Example: Bundler (Ruby)
+  # Uncomment for Ruby projects
+  # - package-ecosystem: "bundler"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   commit-message:
+  #     prefix: "bundler"
+  #   labels:
+  #     - "dependencies"
+  #     - "ruby"
+  #   open-pull-requests-limit: 5
+
+# Optional: Configure reviewers and assignees
+# reviewers:
+#   - "your-team"
+# assignees:
+#   - "your-username"
+
+# Note: Dependabot PRs will automatically trigger your CI workflows
+# Consider setting up auto-merge for low-risk dependency updates
